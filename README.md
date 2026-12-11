@@ -53,6 +53,8 @@ docker compose up -d
 
 O con PostgreSQL instalado, creá un usuario y una base de datos `kluss` con contraseña `kluss`.
 
+**Para probar sin instalar nada:** en `backend/.env` cambiá la línea de la base de datos por `DATABASE_URL=sqlite:///./kluss.db`. Se crea un archivo `kluss.db` dentro de `backend`. Sirve para probar en tu computadora; para el sistema real de Hugo se usa PostgreSQL.
+
 ### 2. Backend
 
 En Windows (cmd):

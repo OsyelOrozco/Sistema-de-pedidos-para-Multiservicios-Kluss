@@ -15,3 +15,6 @@ frontend/.env.local
 # Sistema
 .DS_Store
 *.log
+
+# Base de datos local de pruebas (SQLite)
+*.db
