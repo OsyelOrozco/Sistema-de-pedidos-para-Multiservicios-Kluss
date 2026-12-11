@@ -4,18 +4,18 @@ Uso (desde la carpeta backend):
     python -m scripts.seed                 # tablas + catálogo + usuario admin
     python -m scripts.seed --demo          # además, un vendedor y tiendas de prueba
 
-El usuario admin se toma de ADMIN_USUARIO / ADMIN_PASSWORD (o del .env).
+El usuario admin se toma de ADMIN_USUARIO / ADMIN_PASSWORD del archivo .env.
 """
 
 import argparse
 import csv
-import os
 from decimal import Decimal
 from pathlib import Path
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.config import settings
 from app.database import Base, SessionLocal, engine
 from app.models import ROL_ADMIN, ROL_VENDEDOR, Categoria, HistorialPrecio, Presentacion, Producto, Tienda, Usuario
 from app.security import hash_password
@@ -87,8 +87,8 @@ def main() -> None:
     args = parser.parse_args()
 
     Base.metadata.create_all(engine)
-    admin_usuario = os.getenv("ADMIN_USUARIO", "admin").strip().lower()
-    admin_password = os.getenv("ADMIN_PASSWORD", "admin123")
+    admin_usuario = settings.admin_usuario.strip().lower()
+    admin_password = settings.admin_password
 
     with SessionLocal() as db:
         productos = cargar_catalogo(db)

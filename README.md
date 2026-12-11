@@ -55,19 +55,37 @@ O con PostgreSQL instalado, creá un usuario y una base de datos `kluss` con con
 
 ### 2. Backend
 
+En Windows (cmd):
+
+```bat
+cd backend
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.example .env
+python -m scripts.seed --demo
+uvicorn app.main:app --reload
+```
+
+En Linux o macOS:
+
 ```bash
 cd backend
 python -m venv .venv
-source .venv/bin/activate        # En Windows: .venv\Scripts\activate
+source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env             # y editá los valores
-python -m scripts.seed --demo    # tablas, catálogo, admin, un vendedor y tiendas de prueba
+cp .env.example .env
+python -m scripts.seed --demo
 uvicorn app.main:app --reload
 ```
+
+Antes del `seed`, abrí `.env` y poné tu contraseña de administrador en `ADMIN_PASSWORD`. El `seed` crea las tablas, carga el catálogo, el usuario administrador y, con `--demo`, un vendedor y tiendas de prueba. Necesitás Python 3.11 o más nuevo.
 
 La documentación interactiva de la API queda en <http://localhost:8000/docs>.
 
 ### 3. Frontend
+
+En otra terminal (el backend tiene que seguir corriendo):
 
 ```bash
 cd frontend
@@ -79,7 +97,7 @@ Abrí <http://localhost:5173>. Con `--demo` quedan estos usuarios:
 
 | Usuario | Contraseña | Rol |
 | --- | --- | --- |
-| `admin` (o el de `ADMIN_USUARIO`) | `admin123` (o la de `ADMIN_PASSWORD`) | Administrador |
+| El de `ADMIN_USUARIO` (por defecto `admin`) | La de `ADMIN_PASSWORD` | Administrador |
 | `vendedor` | `vendedor123` | Vendedor |
 
 Cambiá esas contraseñas antes de usar el sistema con datos reales.

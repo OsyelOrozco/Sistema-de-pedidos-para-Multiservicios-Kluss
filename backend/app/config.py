@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     secret_key: str = "cambiar-esta-clave-en-produccion"
     token_minutes: int = 60 * 12
     cors_origins: str = "http://localhost:5173"
+    admin_usuario: str = "admin"
+    admin_password: str = "admin123"
 
     @property
     def cors_list(self) -> list[str]:
