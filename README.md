@@ -66,7 +66,7 @@ python -m venv .venv
 pip install -r requirements.txt
 copy .env.example .env
 python -m scripts.seed --demo
-uvicorn app.main:app --reload
+uvicorn app.main:app --reload --reload-dir app
 ```
 
 En Linux o macOS:
@@ -78,7 +78,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
 python -m scripts.seed --demo
-uvicorn app.main:app --reload
+uvicorn app.main:app --reload --reload-dir app
 ```
 
 Antes del `seed`, abrí `.env` y poné tu contraseña de administrador en `ADMIN_PASSWORD`. El `seed` crea las tablas, carga el catálogo, el usuario administrador y, con `--demo`, un vendedor y tiendas de prueba. Necesitás Python 3.11 o más nuevo.
